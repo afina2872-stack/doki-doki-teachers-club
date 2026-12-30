@@ -37,6 +37,14 @@ button:hover{filter:brightness(1.06);transform:translateY(-1px)}button:active{tr
 .sprite{height:min(94%,440px);width:min(27%,250px);display:none;filter:drop-shadow(3px 7px 5px #402a3a44);animation:appear .4s ease-out}.sprite.show{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .sprite svg{width:100%;height:100%;overflow:visible}
+/* Real character artwork sampled from the supplied original cover */
+.sprite .portraitPhoto{width:100%;height:100%;background-image:url("/assets/game-backgrounds.webp");background-repeat:no-repeat;background-size:960px 2700px;filter:drop-shadow(3px 7px 5px #402a3a44)}
+.sprite .portrait-regina{background-position:-217px -105px;clip-path:polygon(18% 8%,32% 0,53% 4%,68% 18%,77% 37%,72% 54%,84% 70%,100% 100%,0 100%,0 68%,9% 57%,5% 40%)}
+.sprite .portrait-sveta{background-position:-382px -37px;clip-path:polygon(23% 0,53% 0,70% 13%,78% 32%,75% 51%,88% 66%,100% 100%,0 100%,0 68%,11% 54%,8% 32%)}
+.sprite .portrait-natasha{background-position:-532px -45px;clip-path:polygon(18% 3%,48% 0,70% 12%,80% 30%,78% 49%,92% 67%,100% 100%,0 100%,0 68%,10% 52%,8% 30%)}
+.sprite .portrait-misha{background-position:-742px -67px;clip-path:polygon(18% 0,53% 0,75% 12%,86% 28%,82% 47%,93% 63%,100% 100%,0 100%,0 67%,9% 50%,6% 29%)}
+.sprite svg{display:none}
+
 .dialog{position:relative;z-index:3;flex:none;min-height:175px;background:#fff8fbeF;border:3px solid #fff;box-shadow:0 -5px 20px #6e435022;padding:22px 26px 16px;margin:0 12px 12px}
 .speaker{position:absolute;top:-22px;left:22px;background:#ed9fbd;border:2px solid white;color:#6e3652;padding:7px 24px;font-size:18px;min-width:130px;text-align:center;font-weight:bold}
 .dialogText{font-size:clamp(16px,2vw,21px);line-height:1.55;min-height:78px;padding-top:5px;white-space:pre-wrap}
@@ -58,16 +66,7 @@ input{font:inherit;padding:12px;border:2px solid #d88eaa;background:white;color:
 const $=id=>document.getElementById(id);
 const names={regina:'Регина',sveta:'Света',misha:'Миша',natasha:'Наташа',player:'Вы',narrator:'Рассказчик'};
 const palettes={regina:['#d5a06b','#f2c3a8','#8b6670','#c84d63'],sveta:['#e0bd8b','#f0c2a8','#92717a','#c94d64'],natasha:['#d4a16f','#edc1a9','#80616f','#c94c65'],misha:['#b9b9c6','#efc5ae','#776477','#8a9ab6']};
-function personSVG(id){
-const p=palettes[id],hair=p[0],skin=p[1],jacket=p[2],accent=p[3];
-const isMisha=id==='misha',glasses=id==='natasha'||isMisha;
-const hairShape=id==='regina'?'M25 66 Q10 18 53 8 Q94 -2 108 42 Q118 80 99 125 L91 145 82 119 Q96 83 79 48 Q56 30 40 55 Q28 76 39 121 L25 139 Q12 105 25 66Z':
-id==='sveta'?'M27 55 Q20 9 65 8 Q110 10 103 57 L104 132 89 119 88 57 Q66 30 42 56 L42 118 26 132Z':
-id==='natasha'?'M24 58 Q18 10 64 8 Q112 7 107 59 Q121 92 102 135 L91 149 86 119 Q101 80 83 48 Q60 27 42 53 Q28 77 39 121 L25 139 Q13 100 24 58Z':
-'M29 52 Q24 12 65 10 Q105 9 101 52 L91 64 Q84 43 65 40 Q45 41 38 62Z';
-const outfit=isMisha?'<path d="M43 164 L65 193 87 164 112 270 18 270Z" fill="#f4e9e5"/><path d="M48 166 L65 191 82 166 94 270 36 270Z" fill="#8795b0"/><path d="M58 185 L65 201 72 185 76 232 65 244 54 232Z" fill="#b64e61"/>':'<path d="M42 164 L65 192 88 164 112 270 18 270Z" fill="#f4e9e5"/><path d="M46 166 L65 191 84 166 100 270 30 270Z" fill="#d34f68"/><path d="M18 270 Q18 190 31 165 Q43 148 65 148 Q89 148 100 165 Q114 195 112 270Z" fill="'+jacket+'" stroke="#453345" stroke-width="2"/><path d="M49 174 L65 195 81 174" fill="none" stroke="#f8e5e7" stroke-width="4"/>';
-return '<svg viewBox="0 0 130 280" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hair-'+id+'" x2="0" y2="1"><stop stop-color="'+hair+'"/><stop offset="1" stop-color="#8b6a65"/></linearGradient><linearGradient id="coat-'+id+'" x2="1" y2="1"><stop stop-color="'+jacket+'"/><stop offset="1" stop-color="#493b50"/></linearGradient></defs><ellipse cx="65" cy="270" rx="48" ry="8" fill="#493647" opacity=".18"/><path d="M18 270 Q18 190 31 165 Q43 148 65 148 Q89 148 100 165 Q114 195 112 270Z" fill="url(#coat-'+id+')" stroke="#453345" stroke-width="2"/><path d="M48 145 L46 173 65 193 84 173 82 145Z" fill="'+skin+'"/><path d="M28 57 Q20 8 65 10 Q110 8 102 57 Q108 126 91 145 Q79 160 65 160 Q47 158 35 141 Q22 119 28 57Z" fill="'+skin+'" stroke="#543b4b" stroke-width="2"/><path d="'+hairShape+'" fill="url(#hair-'+id+')" stroke="#59424b" stroke-width="2"/><path d="M42 84 Q49 78 56 84 M74 84 Q82 78 89 84" fill="none" stroke="#493344" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="95" rx="4" ry="5" fill="#493344"/><ellipse cx="80" cy="95" rx="4" ry="5" fill="#493344"/>'+(glasses?'<g fill="none" stroke="#453947" stroke-width="3"><rect x="37" y="85" width="25" height="19" rx="6"/><rect x="69" y="85" width="25" height="19" rx="6"/><path d="M62 93 L69 93 M37 91 L31 88 M94 91 L100 88"/></g>':'')+'<path d="M58 119 Q65 125 73 118" fill="none" stroke="#a65368" stroke-width="2.5" stroke-linecap="round"/>'+outfit+'</svg>';
-}
+function personSVG(id){return '<div class="portraitPhoto portrait-'+id+'" aria-label="'+names[id]+'"></div>'}
 const ids=['regina','sveta','natasha','misha'];$('menuPeople').innerHTML=ids.map(x=>'<div class="person">'+personSVG(x)+'</div>').join('');$('sprites').innerHTML=ids.map(x=>'<div class="sprite" id="sprite-'+x+'">'+personSVG(x)+'</div>').join('');
 let state={player:'Новый преподаватель',day:1,scene:0,queue:[],scores:{regina:0,sveta:0,misha:0,natasha:0},cg:[],paper:'',lastRoute:'',ending:'',speed:1};
 let typingTimer=null,typingDone=true;
