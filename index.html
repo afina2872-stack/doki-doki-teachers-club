@@ -114,6 +114,24 @@ input{font:inherit;padding:12px;border:2px solid #d88eaa;background:white;color:
  #story .dialog{min-height:96px!important;padding:11px 12px 8px!important}
  #story .dialogText{font-size:12px!important;line-height:1.3!important}
 }
+
+/* Composition pass: keep full character figures visible above a compact dialogue panel. */
+.stage{min-height:0; background-color:#d8d2d7}
+.sprite{height:calc(100% - 12px)!important;max-height:100%!important;width:min(25vw,230px)!important;max-width:25vw!important;align-self:flex-end!important}
+.sprite .portraitPhoto{height:100%!important;width:100%!important;background-size:auto 100%!important;background-repeat:no-repeat!important;clip-path:none!important}
+.dialog{min-height:104px!important;padding:14px 18px 10px!important;margin:0 8px 8px!important}
+.speaker{top:-15px!important;left:14px!important;padding:4px 13px!important;font-size:13px!important;min-width:92px!important}
+.dialogText{font-size:clamp(12px,1.45vw,15px)!important;line-height:1.35!important;min-height:44px!important;padding-top:4px!important}
+.dialogActions{gap:5px!important;margin-top:5px!important}
+.dialogActions button{font-size:12px!important;padding:5px 10px!important}
+.choiceList{gap:5px!important;margin-top:5px!important}
+.choiceList button{font-size:13px!important;padding:7px 10px!important}
+@media(max-width:700px){
+ .sprite{width:29vw!important;max-width:29vw!important;height:calc(100% - 8px)!important}
+ .dialog{min-height:94px!important;padding:12px 12px 8px!important}
+ .dialogText{font-size:12px!important;line-height:1.3!important;min-height:40px!important}
+ .speaker{font-size:12px!important}
+}
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
 <section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div></section>
