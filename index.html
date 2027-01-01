@@ -348,6 +348,33 @@ linear-gradient(180deg,#f1e5d7 0 15%,#d8c0aa 15.5% 17%,#e8d7c5 17.5% 70%,#b38e76
  #story .dialog{min-height:94px!important;padding:10px 11px 7px!important}
  #story .dialogText{font-size:12px!important}
 }
+
+/* Actual sprite-sheet crop correction: each character occupies a different horizontal window. */
+#menu .menuPeople .portraitPhoto,
+#story .sprite .portraitPhoto{
+  background-size:400% auto!important;
+  background-repeat:no-repeat!important;
+}
+#menu .portrait-regina,#story .portrait-regina{background-position:10.5% 50%!important}
+#menu .portrait-sveta,#story .portrait-sveta{background-position:36.7% 50%!important}
+#menu .portrait-natasha,#story .portrait-natasha{background-position:67.2% 50%!important}
+#menu .portrait-misha,#story .portrait-misha{background-position:98% 50%!important}
+
+/* Restore the original opening reveal instead of a static black card. */
+#intro{background:#050408!important;overflow:hidden!important}
+#intro:before{
+  display:block!important;content:""!important;position:absolute!important;inset:0!important;
+  background-image:url("/assets/game-backgrounds.webp")!important;
+  background-size:100% 500%!important;background-position:center 25%!important;
+  opacity:0;animation:introSchoolReveal 2.8s forwards!important;
+}
+#intro .mark{
+  position:relative!important;z-index:1!important;border:4px solid #ffffffaa!important;
+  border-radius:50%!important;padding:clamp(18px,4vw,40px)!important;
+  background:#c6538b99!important;box-shadow:0 0 0 10px #ffffff44,0 10px 40px #24101c99!important;
+}
+#intro small{position:relative!important;z-index:1!important;letter-spacing:5px!important;color:#d9b4c6!important;margin-top:12px!important}
+
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
 <section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div></section>
