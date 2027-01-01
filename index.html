@@ -392,6 +392,14 @@ linear-gradient(180deg,#f1e5d7 0 15%,#d8c0aa 15.5% 17%,#e8d7c5 17.5% 70%,#b38e76
 #story .stage.hall,#story .stage.office{background-position:center 75%!important}
 #story .stage.classroom,#story .stage.svetaClass{background-position:center 100%!important}
 
+
+/* Opening restored: clean black title card before the menu, without the unrelated school-photo flash. */
+#intro{background:#050408!important}
+#intro:before{display:none!important;content:none!important}
+#intro .mark{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;color:#ffd7e8!important;text-shadow:0 0 18px #ef9fbe88,3px 4px #9c4d77!important;letter-spacing:2px!important;animation:introTitleIn 1.1s ease-out both}
+#intro small{letter-spacing:4px!important;color:#e7b8cb!important;animation:introTitleIn 1.4s ease-out both}
+@keyframes introTitleIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
 <section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div></section>
