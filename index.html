@@ -294,41 +294,60 @@ linear-gradient(180deg,#f1e5d7 0 15%,#d8c0aa 15.5% 17%,#e8d7c5 17.5% 70%,#b38e76
  .dialogText{font-size:13px!important;min-height:48px!important}
 }
 
-/* Layout cleanup: no decorative footer text; show full character frames. */
-.menuLogo span{display:none!important}
-#menu .menuPeople{display:flex!important;position:absolute!important;left:0!important;right:27%!important;bottom:0!important;top:17%!important;width:auto!important;height:auto!important;align-items:flex-end!important;justify-content:space-evenly!important;gap:0!important;overflow:hidden!important;padding:0!important}
-#menu .menuPeople .person{display:block!important;position:relative!important;flex:1 1 25%!important;width:25%!important;height:100%!important;max-width:25%!important;min-width:0!important;overflow:hidden!important;filter:drop-shadow(2px 3px 4px #583b4b55)!important}
-#menu .menuPeople .portraitPhoto{display:block!important;width:100%!important;height:100%!important;background-repeat:no-repeat!important;background-size:960px 2700px!important;clip-path:none!important;filter:none!important}
-#menu .menuPeople .portrait-regina{background-position:-217px -105px!important}
-#menu .menuPeople .portrait-sveta{background-position:-382px -37px!important}
-#menu .menuPeople .portrait-natasha{background-position:-532px -45px!important}
-#menu .menuPeople .portrait-misha{background-position:-742px -67px!important}
-#menu .menuButtons{z-index:6!important;left:auto!important;right:2.5%!important;top:24%!important;width:24%!important;height:58%!important;display:flex!important;flex-direction:column!important;gap:7px!important;justify-content:center!important}
-#menu .menuButtons button{flex:0 0 auto!important;min-height:34px!important;padding:8px 9px!important;background:#fff1f7ed!important;color:#87415f!important;border:1px solid #fff!important;border-radius:8px!important;box-shadow:0 2px 0 #d69ab2!important;font-size:clamp(11px,1.4vw,17px)!important;text-align:center!important}
-#story .stage{overflow:hidden!important}
-#story .sprites{inset:0 0 0 0!important;height:100%!important;align-items:flex-end!important;justify-content:center!important;padding:0 3% 0!important;gap:2%!important;overflow:hidden!important}
-#story .sprite{height:100%!important;width:min(28%,250px)!important;max-width:28%!important;flex:0 1 250px!important;margin:0!important;align-self:flex-end!important;overflow:visible!important}
-#story .sprite .portraitPhoto{height:100%!important;width:100%!important;background-repeat:no-repeat!important;background-size:960px 2700px!important;clip-path:none!important}
-#story .sprite .portrait-regina{background-position:-217px -105px!important}
-#story .sprite .portrait-sveta{background-position:-382px -37px!important}
-#story .sprite .portrait-natasha{background-position:-532px -45px!important}
-#story .sprite .portrait-misha{background-position:-742px -67px!important}
+
+/* Character atlas and restored opening/menu layout */
+#intro{background:#050408!important}
+#intro:before{display:none!important}
+#intro .mark{animation:titleIn 1.1s ease-out both}
+#intro small{animation:titleIn 1.5s ease-out both}
+@keyframes titleIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+#menu{background-color:#e8b9cc!important;background-image:linear-gradient(90deg,#fff5 0%,#fff0 42%,#fff8 100%),url("/assets/game-backgrounds.webp")!important;background-size:100% 100%,100% 500%!important;background-position:center,center 25%!important}
+#menu .menuSchool{display:none!important}
+#menu .menuLogo{display:block!important;position:absolute!important;left:3.5%!important;top:4%!important;z-index:5!important;color:#fff8fb!important;font-size:clamp(22px,4vw,48px)!important;line-height:1.04!important;font-weight:bold!important;text-shadow:2px 3px 0 #804b65,0 5px 18px #48293b88!important}
+#menu .menuLogo span{display:block!important;font-size:.28em!important;letter-spacing:4px!important;margin-top:8px!important}
+#menu .menuPeople{display:flex!important;position:absolute!important;left:0!important;right:25%!important;top:17%!important;bottom:0!important;width:auto!important;height:auto!important;align-items:flex-end!important;justify-content:space-around!important;gap:0!important;overflow:hidden!important;padding:0 1% 0!important}
+#menu .menuPeople .person{display:block!important;position:relative!important;flex:1 1 25%!important;width:25%!important;height:100%!important;max-width:25%!important;min-width:0!important;overflow:visible!important;filter:drop-shadow(2px 5px 5px #40233d66)!important}
+#menu .menuPeople .portraitPhoto,#story .sprite .portraitPhoto{display:block!important;width:100%!important;height:100%!important;background-image:url("data:image/webp;base64,K/DuORbuYGHRIK7KIttjTQbAWg2YcugNnFvl6hLZQNT+uTUPo9DiTwctTBdRN/eKo0NUCUZm84I8Sgs12IaxTe5cRP/GdK/H9/d/nKwJIujF8uf0Tk8U09lDT74tB/VUIeHkqqCEaK36RSGNSdA3B32/6SQCJOjfKx7ekOS3Lflbtby42I1QcDFaDOGO4Z+REGjYIRJl3lwjdklKtgaHEUpr9Hma+XuaDbE+aZa92DEwWSKmjsXKQeyUae1Au+TNC33WmaXYez3XtLVqM95LlyyDZ9Jmc9Hffi0Ps+xFHmy/9z1rLvF/nV+8/AAAAM/In1zJ6vTPo3nBuNnJyck7h5mTgpDFHTLP9M8sEaWm4doJZxKgyAGUsbOHExJUOwkVrQrs81hSkOX8tjoudi7bb7")!important;background-repeat:no-repeat!important;background-size:400% 100%!important;clip-path:none!important;filter:none!important;background-color:transparent!important}
+#menu .portrait-regina,#story .portrait-regina{background-position:0 0!important}
+#menu .portrait-sveta,#story .portrait-sveta{background-position:33.3333% 0!important}
+#menu .portrait-natasha,#story .portrait-natasha{background-position:66.6667% 0!important}
+#menu .portrait-misha,#story .portrait-misha{background-position:100% 0!important}
+#menu .menuButtons{z-index:7!important;left:auto!important;right:2.5%!important;top:31%!important;bottom:auto!important;width:22%!important;height:55%!important;display:flex!important;flex-direction:column!important;gap:8px!important;justify-content:center!important}
+#menu .menuButtons button{flex:0 0 auto!important;min-height:36px!important;padding:8px 10px!important;background:#fff3f8ed!important;color:#713b59!important;border:1px solid #fff!important;border-radius:9px!important;box-shadow:0 2px 0 #b96e91!important;font-size:clamp(11px,1.35vw,17px)!important;text-align:center!important;letter-spacing:0!important}
+#story .stage{background-color:#d7c9c6!important;background-image:linear-gradient(#fff2,#fff2),url("/assets/game-backgrounds.webp")!important;background-size:100% 100%,100% 500%!important;background-position:center,center 100%!important}
+#story .stage.entrance{background-position:center,center 50%!important}
+#story .stage.exterior{background-position:center,center 25%!important}
+#story .stage.hall{background-position:center,center 75%!important}
+#story .stage.office{background-position:center,center 75%!important}
+#story .stage.classroom{background-position:center,center 100%!important}
+#story .sprites{inset:0!important;height:100%!important;align-items:flex-end!important;justify-content:center!important;padding:0 2% 0!important;gap:1.5%!important;overflow:hidden!important}
+#story .sprite{height:100%!important;width:min(25%,280px)!important;max-width:280px!important;flex:0 1 280px!important;margin:0!important;align-self:flex-end!important;overflow:visible!important}
+#story .sprite .portraitPhoto{height:100%!important;width:100%!important}
+#story .sprite.pose-open .portraitPhoto{transform:rotate(-2.5deg) translateX(3px) scale(1.02);transform-origin:50% 100%}
+#story .sprite.pose-thinking .portraitPhoto{transform:rotate(2deg) translateY(-3px) scale(.98);transform-origin:50% 100%}
+#story .sprite.pose-rest .portraitPhoto{transform:scaleX(.96) translateY(2px);transform-origin:50% 100%}
+#story .sprite.pose-soft .portraitPhoto{transform:rotate(-1.5deg) scale(1.015);transform-origin:50% 100%}
+#story .sprite.pose-lean .portraitPhoto{transform:translateX(5px) rotate(2deg) scale(1.02);transform-origin:50% 100%}
+#story .sprite.pose-home .portraitPhoto{transform:scale(.97) translateY(3px);transform-origin:50% 100%}
+#story .sprite.expression-happy{filter:drop-shadow(3px 7px 5px #402a3a44) brightness(1.04)}
+#story .sprite.expression-concerned{filter:drop-shadow(3px 7px 5px #402a3a44) saturate(.92)}
+#story .sprite.expression-thoughtful{filter:drop-shadow(3px 7px 5px #402a3a44) contrast(1.02)}
 #story .roomLine{display:none!important}
-#story .dialog{min-height:92px!important;margin:0 8px 8px!important;padding:10px 14px 7px!important}
-#story .dialogText{font-size:clamp(11px,1.15vw,14px)!important;line-height:1.3!important;min-height:30px!important;padding-top:2px!important}
-#story .speaker{top:-14px!important;font-size:12px!important;padding:3px 12px!important;min-width:86px!important}
-#story .dialogActions{margin-top:3px!important}
-#story .dialogActions button,#story .choiceList button{font-size:11px!important;padding:5px 9px!important}
+#story .dialog{min-height:110px!important;margin:0 8px 8px!important;padding:12px 16px 8px!important}
+#story .dialogText{font-size:clamp(12px,1.35vw,16px)!important;line-height:1.35!important;min-height:42px!important;padding-top:2px!important}
+#story .speaker{top:-15px!important;font-size:13px!important;padding:4px 13px!important;min-width:95px!important}
+#story .dialogActions{margin-top:5px!important}
+#story .dialogActions button,#story .choiceList button{font-size:12px!important;padding:6px 10px!important}
 #toast{display:none!important}
 @media(max-width:700px){
- #menu .menuPeople{right:26%!important;top:22%!important}
- #menu .menuButtons{right:1.5%!important;width:25%!important;top:29%!important}
+ #menu .menuPeople{right:24%!important;top:22%!important}
+ #menu .menuLogo{top:3%!important;left:3%!important;font-size:clamp(18px,4vw,32px)!important}
+ #menu .menuButtons{right:1.5%!important;width:22%!important;top:31%!important}
  #story .sprites{padding:0!important;gap:0!important}
- #story .sprite{width:30%!important;max-width:30%!important}
- #story .dialog{min-height:84px!important;padding:9px 10px 6px!important}
- #story .dialogText{font-size:11px!important}
+ #story .sprite{width:25%!important;max-width:25%!important}
+ #story .dialog{min-height:94px!important;padding:10px 11px 7px!important}
+ #story .dialogText{font-size:12px!important}
 }
-
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
 <section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div></section>
@@ -544,7 +563,11 @@ line('natasha','Ты замечал, когда кому-то требовала
 line('narrator','На столе лежит небольшой конверт. На нём аккуратно написано твоё имя.','none','office',5)
 ],()=>overlay('<div class="secretLetter"><div class="letterMark">DOKI DOKI TEACHERS CLUB ♡</div><p>Дорогой '+state.player+'!</p><p>Спасибо, что провёл эту неделю с нами и уделил время каждой из нас.</p><p>Ты сделал наши обычные школьные дни особенными. Мы будем помнить эти моменты.</p><p class="letterSign">— Твой Teachers Club ♡</p><button onclick="screen(\'menu\');closeOverlay()">В главное меню</button></div>'))}function endingNewBeginning(){overlay('<h2>Эта концовка пока недоступна</h2><p>Хорошая концовка появится позже, когда будут готовы все CG-арты и анимации.</p><button onclick="closeOverlay()">Закрыть</button>')}function endingScreen(title,sub,body){overlay('<h2>'+title+'</h2><p><b>'+sub+'</b></p><p>'+body+'</p><button onclick="showGallery()">Галерея</button><button onclick="screen(\'menu\');closeOverlay()">В главное меню</button><button onclick="newGame()">Начать заново</button>')}
 function showGallery(){let gallery=getGallery();let names=gallery.map(x=>x.replace('_1',' — первая сцена').replace('_2',' — вторая сцена').replace('_3',' — третья сцена')).join('<br>');overlay('<h2>Галерея воспоминаний</h2><p>'+(names||'Пока нет открытых сцен.')+'</p><p>Сцены открываются по мере прохождения разных маршрутов и сохраняются между новыми играми на этом устройстве.</p><button onclick="closeOverlay()">Назад</button>')}
-let musicContext=null,musicGain=null,musicOn=true,musicTimer=null;function startMusic(){if(!musicOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!musicContext){musicContext=new AC();musicGain=musicContext.createGain();musicGain.gain.value=.025;musicGain.connect(musicContext.destination);const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];let n=0;const osc=musicContext.createOscillator();osc.type='sine';const filter=musicContext.createBiquadFilter();filter.type='lowpass';filter.frequency.value=850;osc.connect(filter);filter.connect(musicGain);osc.start();musicTimer=setInterval(()=>{if(musicContext)osc.frequency.setTargetAtTime(notes[n++%notes.length],musicContext.currentTime,.2)},700)}if(musicContext.state==='suspended')musicContext.resume();if($('musicToggle'))$('musicToggle').textContent='♫ ВКЛ'}catch(e){}}function toggleMusic(){musicOn=!musicOn;if(musicOn){startMusic();if(musicGain)musicGain.gain.setTargetAtTime(.025,musicContext.currentTime,.15);$('musicToggle').textContent='♫ ВКЛ'}else if(musicGain){musicGain.gain.setTargetAtTime(0,musicContext.currentTime,.15);$('musicToggle').textContent='♫ ВЫКЛ'}}const originalBeginGame=beginGame;beginGame=function(){startMusic();originalBeginGame()};document.addEventListener('pointerdown',()=>{if(!musicContext)startMusic()},{once:true});
+let musicContext=null,musicGain=null,musicOn=true,musicTimer=null,musicLead=null,musicBass=null;
+function startMusic(){if(!musicOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!musicContext){musicContext=new AC();musicGain=musicContext.createGain();musicGain.gain.value=.11;musicGain.connect(musicContext.destination);const leadFilter=musicContext.createBiquadFilter();leadFilter.type='lowpass';leadFilter.frequency.value=1400;leadFilter.connect(musicGain);musicLead=musicContext.createOscillator();musicLead.type='triangle';musicLead.connect(leadFilter);musicLead.start();const bassGain=musicContext.createGain();bassGain.gain.value=.22;bassGain.connect(musicGain);musicBass=musicContext.createOscillator();musicBass.type='sine';musicBass.connect(bassGain);musicBass.start();const melody=[261.63,329.63,392,349.23,293.66,349.23,440,392,329.63,392,440,392,293.66,349.23,392,329.63];const bass=[130.81,130.81,164.81,164.81,146.83,146.83,196,196];let n=0;musicTimer=setInterval(()=>{if(!musicContext||musicContext.state!=='running')return;const t=musicContext.currentTime;musicLead.frequency.setTargetAtTime(melody[n%melody.length],t,.08);musicBass.frequency.setTargetAtTime(bass[Math.floor(n/2)%bass.length],t,.12);n++},520)}if(musicContext.state==='suspended')musicContext.resume();if($('musicToggle'))$('musicToggle').textContent='♫ ВКЛ'}catch(e){}} 
+function toggleMusic(){musicOn=!musicOn;if(musicOn){startMusic();if(musicGain&&musicContext)musicGain.gain.setTargetAtTime(.11,musicContext.currentTime,.15);if($('musicToggle'))$('musicToggle').textContent='♫ ВКЛ'}else if(musicGain&&musicContext){musicGain.gain.setTargetAtTime(0,musicContext.currentTime,.15);if($('musicToggle'))$('musicToggle').textContent='♫ ВЫКЛ'}}
+const originalBeginGame=beginGame;beginGame=function(){startMusic();originalBeginGame()};
+document.addEventListener('pointerdown',()=>{if(!musicContext)startMusic()},{once:true});
 function exitGame(){overlay('<h2>Спасибо за игру!</h2><p>Можно вернуться в главное меню или продолжить позже.</p><button onclick="closeOverlay()">Остаться</button><button onclick="closeOverlay();screen(\'menu\')">В меню</button>')}
 screen('intro');
 </script></main></div></body></html>
