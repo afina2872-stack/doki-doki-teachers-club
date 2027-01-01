@@ -248,6 +248,51 @@ linear-gradient(180deg,#f1e5d7 0 15%,#d8c0aa 15.5% 17%,#e8d7c5 17.5% 70%,#b38e76
 .sprite.pose-rest{transform:translateY(0) rotate(0) scale(1)}
 .cg-homeMisha2 .cgBoard{left:10%;top:9%;width:44%;height:45%}
 .cg-homeSveta2 .cgBooks{left:9%;top:13%;width:35%}
+
+/* Clean opening, visible menu controls, and genuinely transparent full-body sprites. */
+#intro{background:#050408!important}
+#intro:before{display:none!important}
+#intro .mark{border:3px solid #f4a9ca;background:radial-gradient(circle,#9e4c79 0%,#4b2340 72%);box-shadow:0 0 0 8px #ffffff20,0 14px 45px #0009}
+#intro small{font-size:10px;letter-spacing:3px;color:#f4c5d9}
+#menu{background-color:#f8c9dc!important;background-image:radial-gradient(circle at 12px 12px,#ffffff55 0 5px,transparent 6px),linear-gradient(135deg,#f9d9e7,#f4b9d0)!important;background-size:36px 36px,cover!important;background-position:0 0!important}
+.menuSchool{display:none!important}
+.menuLogo{display:block!important;position:absolute;left:4%;top:6%;width:34%;height:42%;padding:3%;border:5px solid #f4a8c9;border-radius:50%;background:#fff8fcdd;color:#c44d8b;text-align:center;font-size:clamp(28px,5vw,62px);line-height:.94;text-shadow:2px 3px #fff;font-weight:900;z-index:2;box-shadow:0 0 0 7px #ffffff66}
+.menuLogo span{display:block;font-size:.25em;letter-spacing:2px;margin-top:10px;color:#75445a}
+.menuPeople{display:flex!important;position:absolute;left:27%;right:1%;bottom:0;height:83%;align-items:flex-end;justify-content:space-around;gap:0;z-index:1;pointer-events:none}
+.menuPeople .person{width:25%;height:100%;min-width:0;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(2px 5px 4px #65364d55)}
+.menuPeople .portraitPhoto{width:100%;height:100%;background-image:url("/assets/characters-atlas.webp");background-repeat:no-repeat;background-size:400% 100%}
+.menuPeople .portrait-regina{background-position:0% 0}
+.menuPeople .portrait-sveta{background-position:33.333% 0}
+.menuPeople .portrait-natasha{background-position:66.666% 0}
+.menuPeople .portrait-misha{background-position:100% 0}
+.menuButtons{left:auto!important;right:3%!important;top:13%!important;width:23%!important;height:48%!important;z-index:3;gap:7px!important}
+.menuButtons button{flex:1!important;min-height:30px!important;padding:7px 9px!important;border:2px solid #fff!important;border-radius:18px!important;background:linear-gradient(180deg,#f08ab7,#d95b99)!important;box-shadow:0 3px 0 #b94d83!important;color:#fff!important;font-size:clamp(12px,1.7vw,19px)!important;text-align:center!important;letter-spacing:.2px!important;text-shadow:0 1px 2px #9a3e6a}
+.menuButtons button:hover{filter:brightness(1.1)}
+.sprites{inset:0 0 0 0!important;align-items:flex-end!important;justify-content:center!important;gap:2%!important;padding:0 4% 0!important}
+.sprite{display:none;height:100%!important;width:auto!important;aspect-ratio:280/610;max-width:24%!important;max-height:100%!important;flex:0 1 24%;overflow:visible;filter:drop-shadow(3px 7px 5px #402a3a44)}
+.sprite.show{display:block}
+.sprite .portraitPhoto{display:block;width:100%;height:100%;background-image:url("/assets/characters-atlas.webp");background-repeat:no-repeat;background-size:400% 100%;filter:drop-shadow(3px 7px 5px #402a3a44);clip-path:none!important}
+.sprite .portrait-regina{background-position:0% 0}
+.sprite .portrait-sveta{background-position:33.333% 0}
+.sprite .portrait-natasha{background-position:66.666% 0}
+.sprite .portrait-misha{background-position:100% 0}
+.window,.roomLine{display:none!important}
+.dialog{min-height:136px!important;padding:19px 20px 12px!important;margin:0 8px 8px!important}
+.speaker{font-size:14px!important;top:-18px!important;padding:5px 17px!important;min-width:100px!important}
+.dialogText{font-size:clamp(13px,1.55vw,17px)!important;line-height:1.42!important;min-height:55px!important;padding-top:3px!important}
+.dialogActions button,.choiceList button{font-size:13px!important;padding:7px 12px!important}
+.sprite.expression-surprised{filter:drop-shadow(3px 7px 5px #402a3a44) brightness(1.06) saturate(1.12)}
+.sprite.expression-serious{filter:drop-shadow(3px 7px 5px #402a3a44) saturate(.9) contrast(1.04)}
+.sprite.pose-lean{transform:translateY(-3px) rotate(-2deg) scale(1.025)}
+.sprite.pose-rest{transform:translateY(0) rotate(0) scale(1)}
+@media(max-width:600px){
+ .menuLogo{left:3%;top:5%;width:35%;height:32%;font-size:clamp(23px,6vw,38px);padding:3%}
+ .menuPeople{left:18%;right:0;height:72%}
+ .menuButtons{right:3%!important;top:7%!important;width:25%!important;height:43%!important}
+ .sprite{max-width:30%!important;flex-basis:30%}
+ .dialog{min-height:122px!important;padding:17px 12px 9px!important}
+ .dialogText{font-size:13px!important;min-height:48px!important}
+}
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
 <section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div></section>
@@ -467,8 +512,3 @@ let musicContext=null,musicGain=null,musicOn=true,musicTimer=null;function start
 function exitGame(){overlay('<h2>Спасибо за игру!</h2><p>Можно вернуться в главное меню или продолжить позже.</p><button onclick="closeOverlay()">Остаться</button><button onclick="closeOverlay();screen(\'menu\')">В меню</button>')}
 screen('intro');
 </script></main></div></body></html>
-/* Additional readable acting states for dialogue beats. */
-.sprite.expression-surprised{filter:drop-shadow(3px 7px 5px #402a3a44) brightness(1.08) saturate(1.2)}
-.sprite.expression-serious{filter:drop-shadow(3px 7px 5px #402a3a44) contrast(1.08) saturate(.9)}
-.sprite.pose-lean{transform:translateY(-3px) rotate(-2deg) scale(1.025)}
-.sprite.pose-rest{transform:translateY(0) rotate(0) scale(1)}
