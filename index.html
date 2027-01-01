@@ -293,6 +293,42 @@ linear-gradient(180deg,#f1e5d7 0 15%,#d8c0aa 15.5% 17%,#e8d7c5 17.5% 70%,#b38e76
  .dialog{min-height:122px!important;padding:17px 12px 9px!important}
  .dialogText{font-size:13px!important;min-height:48px!important}
 }
+
+/* Layout cleanup: no decorative footer text; show full character frames. */
+.menuLogo span{display:none!important}
+#menu .menuPeople{display:flex!important;position:absolute!important;left:0!important;right:27%!important;bottom:0!important;top:17%!important;width:auto!important;height:auto!important;align-items:flex-end!important;justify-content:space-evenly!important;gap:0!important;overflow:hidden!important;padding:0!important}
+#menu .menuPeople .person{display:block!important;position:relative!important;flex:1 1 25%!important;width:25%!important;height:100%!important;max-width:25%!important;min-width:0!important;overflow:hidden!important;filter:drop-shadow(2px 3px 4px #583b4b55)!important}
+#menu .menuPeople .portraitPhoto{display:block!important;width:100%!important;height:100%!important;background-repeat:no-repeat!important;background-size:960px 2700px!important;clip-path:none!important;filter:none!important}
+#menu .menuPeople .portrait-regina{background-position:-217px -105px!important}
+#menu .menuPeople .portrait-sveta{background-position:-382px -37px!important}
+#menu .menuPeople .portrait-natasha{background-position:-532px -45px!important}
+#menu .menuPeople .portrait-misha{background-position:-742px -67px!important}
+#menu .menuButtons{z-index:6!important;left:auto!important;right:2.5%!important;top:24%!important;width:24%!important;height:58%!important;display:flex!important;flex-direction:column!important;gap:7px!important;justify-content:center!important}
+#menu .menuButtons button{flex:0 0 auto!important;min-height:34px!important;padding:8px 9px!important;background:#fff1f7ed!important;color:#87415f!important;border:1px solid #fff!important;border-radius:8px!important;box-shadow:0 2px 0 #d69ab2!important;font-size:clamp(11px,1.4vw,17px)!important;text-align:center!important}
+#story .stage{overflow:hidden!important}
+#story .sprites{inset:0 0 0 0!important;height:100%!important;align-items:flex-end!important;justify-content:center!important;padding:0 3% 0!important;gap:2%!important;overflow:hidden!important}
+#story .sprite{height:100%!important;width:min(28%,250px)!important;max-width:28%!important;flex:0 1 250px!important;margin:0!important;align-self:flex-end!important;overflow:visible!important}
+#story .sprite .portraitPhoto{height:100%!important;width:100%!important;background-repeat:no-repeat!important;background-size:960px 2700px!important;clip-path:none!important}
+#story .sprite .portrait-regina{background-position:-217px -105px!important}
+#story .sprite .portrait-sveta{background-position:-382px -37px!important}
+#story .sprite .portrait-natasha{background-position:-532px -45px!important}
+#story .sprite .portrait-misha{background-position:-742px -67px!important}
+#story .roomLine{display:none!important}
+#story .dialog{min-height:92px!important;margin:0 8px 8px!important;padding:10px 14px 7px!important}
+#story .dialogText{font-size:clamp(11px,1.15vw,14px)!important;line-height:1.3!important;min-height:30px!important;padding-top:2px!important}
+#story .speaker{top:-14px!important;font-size:12px!important;padding:3px 12px!important;min-width:86px!important}
+#story .dialogActions{margin-top:3px!important}
+#story .dialogActions button,#story .choiceList button{font-size:11px!important;padding:5px 9px!important}
+#toast{display:none!important}
+@media(max-width:700px){
+ #menu .menuPeople{right:26%!important;top:22%!important}
+ #menu .menuButtons{right:1.5%!important;width:25%!important;top:29%!important}
+ #story .sprites{padding:0!important;gap:0!important}
+ #story .sprite{width:30%!important;max-width:30%!important}
+ #story .dialog{min-height:84px!important;padding:9px 10px 6px!important}
+ #story .dialogText{font-size:11px!important}
+}
+
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
 <section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div></section>
