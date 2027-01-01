@@ -375,6 +375,23 @@ linear-gradient(180deg,#f1e5d7 0 15%,#d8c0aa 15.5% 17%,#e8d7c5 17.5% 70%,#b38e76
 }
 #intro small{position:relative!important;z-index:1!important;letter-spacing:5px!important;color:#d9b4c6!important;margin-top:12px!important}
 
+
+/* Use the school-photo panels without the artificial pastel wash. */
+#menu{
+  background-color:#d8c9c4!important;
+  background-image:url("/assets/game-backgrounds.webp")!important;
+  background-size:100% 500%!important;background-position:center 25%!important;
+}
+#story .stage{
+  background-color:#d8c9c4!important;
+  background-image:url("/assets/game-backgrounds.webp")!important;
+  background-size:100% 500%!important;background-position:center 100%!important;
+}
+#story .stage.entrance{background-position:center 50%!important}
+#story .stage.exterior{background-position:center 25%!important}
+#story .stage.hall,#story .stage.office{background-position:center 75%!important}
+#story .stage.classroom,#story .stage.svetaClass{background-position:center 100%!important}
+
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
 <section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div></section>
