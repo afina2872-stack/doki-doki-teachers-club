@@ -628,6 +628,28 @@ html,body{width:100%;height:100%;overflow:hidden}
   background:rgba(255,246,251,.97)!important;
 }
 #story .topbar{position:relative!important;z-index:9!important}
+
+/* Corrected menu layout and dialogue layering (landscape first). */
+#menu{position:relative;background-color:#f8d5e4;background-image:url("/assets/game-backgrounds.webp");background-size:cover;background-position:center!important;overflow:hidden}
+#menu .menuSchool{display:block!important;position:absolute;inset:0;opacity:.72}
+#menu .menuLogo{display:block!important;position:absolute;left:4%;top:5%;z-index:3;width:28%;font-size:clamp(24px,4vw,54px);line-height:.95;color:#fff;text-align:center;text-shadow:2px 3px #9b4776}
+#menu .menuPeople{display:flex!important;position:absolute;left:31%;right:1%;bottom:0;height:94%;align-items:flex-end;justify-content:space-around;z-index:2}
+#menu .menuPeople .person{display:block;width:24%;height:100%}
+#menu .menuButtons{left:4%!important;right:auto!important;top:48%!important;width:25%!important;height:46%!important;z-index:5;display:flex!important;flex-direction:column!important;gap:3px!important}
+#menu .menuButtons button{flex:1!important;min-height:0!important;padding:5px 10px!important;margin:0!important;border:2px solid #fff!important;border-radius:14px!important;background:rgba(255,235,246,.88)!important;box-shadow:0 2px 0 #c76f9c!important;color:#a63e79!important;font-size:clamp(13px,1.7vw,22px)!important;font-weight:800!important;text-align:left!important;letter-spacing:0!important}
+#menu #menuMusicToggle{position:absolute;right:2%;top:2%;z-index:8;font-size:12px;padding:5px 9px}
+#story .stage{overflow:visible!important;z-index:1}
+#story .sprites{inset:0 0 -11vh 0!important;z-index:2!important;align-items:flex-end!important;overflow:visible!important}
+#story .sprite{height:112%!important;max-height:none!important;align-self:flex-end!important;transform:translateY(0)!important}
+#story .dialog{position:relative!important;z-index:7!important;margin-top:-11vh!important;min-height:100px!important}
+@media(orientation:portrait){
+ .app{width:100vw!important;height:56.25vw!important;max-height:100dvh!important;max-width:177.78dvh!important}
+ .frame{width:100%!important;height:100%!important}
+}
+@media(orientation:landscape){
+ .app{width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}
+ .frame{width:100%!important;height:100%!important}
+}
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
 <section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div><button id="menuMusicToggle" onclick="musicOn=true;startMusic();updateMusicLabels()">♫ НАЖМИТЕ ДЛЯ МУЗЫКИ</button></section>
@@ -865,6 +887,7 @@ function startMusic(){
       musicContext=new AC();musicGain=musicContext.createGain();
       musicGain.gain.value=.62;musicGain.connect(musicContext.destination);
     }
+    if(musicContext.state!=='running'&&musicTimer){clearInterval(musicTimer);musicTimer=null;}
     const beginLoop=()=>{
       if(!musicOn||musicTimer)return;
       const melody=[523.25,659.25,783.99,698.46,587.33,698.46,880,783.99,659.25,783.99,987.77,880,587.33,698.46,783.99,659.25];
@@ -900,6 +923,7 @@ function toggleMusic(){
 const originalBeginGame=beginGame;
 beginGame=function(){startMusic();originalBeginGame()};
 document.addEventListener('pointerdown',()=>{if(musicOn)startMusic()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&musicOn)startMusic()});
 function exitGame(){overlay('<h2>Спасибо за игру!</h2><p>Можно вернуться в главное меню или продолжить позже.</p><button onclick="closeOverlay()">Остаться</button><button onclick="closeOverlay();screen(\'menu\')">В меню</button>')}
 screen('intro');
 </script></main></div></body></html>
