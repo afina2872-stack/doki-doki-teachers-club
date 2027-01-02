@@ -650,6 +650,33 @@ html,body{width:100%;height:100%;overflow:hidden}
  .app{width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}
  .frame{width:100%!important;height:100%!important}
 }
+
+/* PATCH 2027-01-02: visible game scene, individual sprite atlas, and menu layout */
+#menu .menuPeople{display:flex!important;position:absolute!important;left:27%!important;right:2%!important;top:14%!important;bottom:0!important;width:auto!important;height:auto!important;align-items:flex-end!important;justify-content:space-around!important;gap:0!important;overflow:visible!important;z-index:3!important}
+#menu .menuPeople .person{display:block!important;position:relative!important;flex:1 1 25%!important;width:25%!important;height:100%!important;min-width:0!important;overflow:visible!important}
+#menu .menuPeople .portraitPhoto,#story .sprite .portraitPhoto{
+  background-image:url("/assets/characters-atlas.webp")!important;
+  background-repeat:no-repeat!important;background-size:400% 100%!important;
+  background-color:transparent!important;
+}
+#menu .portrait-regina,#story .portrait-regina{background-position:0% 50%!important}
+#menu .portrait-sveta,#story .portrait-sveta{background-position:33.333% 50%!important}
+#menu .portrait-natasha,#story .portrait-natasha{background-position:66.667% 50%!important}
+#menu .portrait-misha,#story .portrait-misha{background-position:100% 50%!important}
+#story{display:none!important;flex-direction:column!important;overflow:hidden!important}
+#story.active{display:flex!important}
+#story .topbar{display:flex!important;flex:0 0 36px!important}
+#story .stage{display:block!important;flex:1 1 auto!important;min-height:0!important;overflow:visible!important;background-color:#d8c9c4!important}
+#story .sprites{display:flex!important;align-items:flex-end!important;overflow:visible!important;z-index:2!important}
+#story .sprite.show{display:block!important}
+#story .dialog{display:block!important;position:relative!important;z-index:8!important;flex:0 0 auto!important;min-height:clamp(105px,19vh,175px)!important;margin-top:-9vh!important;padding:16px 22px 12px!important;background:rgba(255,248,251,.97)!important;color:#553348!important}
+#story .dialogText{display:block!important;min-height:48px!important;color:#553348!important}
+#story .dialogActions,#story .choiceList{display:flex!important}
+#story .speaker{z-index:9!important}
+#menu .menuButtons{left:3.5%!important;top:52%!important;width:22%!important;height:42%!important;z-index:9!important}
+#menu .menuButtons button{display:block!important;color:#a63e79!important;font-size:clamp(13px,1.65vw,22px)!important;text-align:left!important;min-height:34px!important}
+#intro .mark{font-family:Georgia,serif!important;letter-spacing:1px!important}
+
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
 <section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div><button id="menuMusicToggle" onclick="musicOn=true;startMusic();updateMusicLabels()">♫ НАЖМИТЕ ДЛЯ МУЗЫКИ</button></section>
@@ -925,5 +952,19 @@ beginGame=function(){startMusic();originalBeginGame()};
 document.addEventListener('pointerdown',()=>{if(musicOn)startMusic()},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&musicOn)startMusic()});
 function exitGame(){overlay('<h2>Спасибо за игру!</h2><p>Можно вернуться в главное меню или продолжить позже.</p><button onclick="closeOverlay()">Остаться</button><button onclick="closeOverlay();screen(\'menu\')">В меню</button>')}
+/* PATCH 2027-01-02: resume music from actual menu taps */
+const _ddtcNewGame = newGame;
+newGame = function(){
+  musicOn = true;
+  startMusic();
+  _ddtcNewGame();
+};
+const _ddtcBeginGame = beginGame;
+beginGame = function(){
+  musicOn = true;
+  startMusic();
+  _ddtcBeginGame();
+};
+updateMusicLabels();
 screen('intro');
 </script></main></div></body></html>
