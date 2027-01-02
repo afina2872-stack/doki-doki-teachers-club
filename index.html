@@ -400,6 +400,76 @@ linear-gradient(180deg,#f1e5d7 0 15%,#d8c0aa 15.5% 17%,#e8d7c5 17.5% 70%,#b38e76
 #intro small{letter-spacing:4px!important;color:#e7b8cb!important;animation:introTitleIn 1.4s ease-out both}
 @keyframes introTitleIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
+
+/* Main menu restoration: real school entrance background, all four girls visible, clear New Game button. */
+#menu{
+ display:none;
+ background-color:#d8c2c8!important;
+ background-image:linear-gradient(180deg,#24152222,#24152212),url("/assets/game-backgrounds.webp")!important;
+ background-repeat:no-repeat!important;
+ background-size:100% 100%,100% 500%!important;
+ background-position:center,center 50%!important;
+}
+#menu.active{display:block!important}
+#menu .menuSchool{display:none!important}
+#menu .menuLogo{
+ display:block!important;position:absolute!important;z-index:6!important;
+ left:3.5%!important;top:4%!important;width:auto!important;height:auto!important;
+ padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+ color:#fff7fb!important;font-size:clamp(22px,4vw,48px)!important;line-height:1.02!important;
+ font-weight:900!important;letter-spacing:1px!important;
+ text-shadow:2px 3px 0 #75435d,0 5px 18px #321a2c99!important;
+ box-shadow:none!important;text-align:left!important;
+}
+#menu .menuLogo span{display:block!important;color:#ffe4ef!important;font-size:.28em!important;letter-spacing:4px!important;margin-top:8px!important}
+#menu .menuPeople{
+ display:flex!important;position:absolute!important;z-index:3!important;
+ left:0!important;right:25%!important;top:18%!important;bottom:0!important;
+ width:auto!important;height:auto!important;padding:0 1% 0!important;
+ align-items:flex-end!important;justify-content:space-around!important;
+ gap:0!important;overflow:visible!important;pointer-events:none!important;
+}
+#menu .menuPeople .person{
+ display:block!important;position:relative!important;flex:1 1 25%!important;
+ width:25%!important;min-width:0!important;max-width:25%!important;height:100%!important;
+ overflow:visible!important;filter:drop-shadow(2px 5px 6px #24152288)!important;
+}
+#menu .menuPeople .portraitPhoto{
+ display:block!important;width:100%!important;height:100%!important;
+ background-repeat:no-repeat!important;background-size:400% auto!important;
+ clip-path:none!important;filter:none!important;background-color:transparent!important;
+}
+#menu .menuPeople .portrait-regina{background-position:0% 50%!important}
+#menu .menuPeople .portrait-sveta{background-position:33.3333% 50%!important}
+#menu .menuPeople .portrait-natasha{background-position:66.6667% 50%!important}
+#menu .menuPeople .portrait-misha{background-position:100% 50%!important}
+#menu .menuButtons{
+ display:flex!important;position:absolute!important;z-index:7!important;
+ left:auto!important;right:2.5%!important;top:28%!important;bottom:auto!important;
+ width:22%!important;height:auto!important;max-height:62%!important;
+ flex-direction:column!important;align-items:stretch!important;justify-content:center!important;
+ gap:9px!important;
+}
+#menu .menuButtons button{
+ display:block!important;flex:0 0 auto!important;min-height:38px!important;
+ padding:9px 10px!important;border:2px solid #fff!important;border-radius:9px!important;
+ background:#fff2f7ed!important;color:#713b59!important;
+ box-shadow:0 3px 0 #a85d7c!important;font-size:clamp(12px,1.45vw,18px)!important;
+ font-weight:bold!important;text-align:center!important;letter-spacing:0!important;
+}
+#menu .menuButtons button:first-child{
+ background:linear-gradient(180deg,#f5a4c3,#df6f9e)!important;
+ color:#fff!important;border-color:#fff7fb!important;
+ box-shadow:0 3px 0 #a94e78!important;
+}
+#menu .menuButtons button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media(max-width:700px){
+ #menu .menuLogo{left:3%!important;top:3%!important;font-size:clamp(18px,4vw,31px)!important}
+ #menu .menuPeople{right:24%!important;top:22%!important;padding:0!important}
+ #menu .menuButtons{right:1.5%!important;top:30%!important;width:23%!important;gap:6px!important}
+ #menu .menuButtons button{font-size:11px!important;min-height:30px!important;padding:6px 4px!important}
+}
+
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
 <section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div></section>
