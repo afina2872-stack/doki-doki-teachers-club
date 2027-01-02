@@ -24,6 +24,27 @@ h1{font-size:clamp(38px,7vw,66px);margin:12px 0 5px;color:#fffdf0;text-shadow:0 
 
 /* Интерактивные мини-игры */
 .gamebox{background:#fffdf4;border:2px solid #c9c29e;border-radius:18px;padding:14px;margin:14px 0;text-align:center}.gamecanvas{width:100%;max-width:720px;height:auto;background:linear-gradient(#bde5f2 0 70%,#8dbb69 70%);border:3px solid #71865b;border-radius:14px;display:block;margin:10px auto;touch-action:none}.gamecontrols{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px}.gamecontrols .btn{min-width:100px}.crossword{display:grid;grid-template-columns:repeat(6, minmax(34px,48px));grid-template-rows:repeat(5, minmax(34px,48px));gap:3px;justify-content:center;margin:16px auto}.crosscell{width:100%;height:100%;min-width:0;aspect-ratio:1;border:2px solid #71865b;border-radius:5px;background:white;text-align:center;text-transform:uppercase;font:bold 22px Georgia;color:#34432f;padding:0}.crosscell.blocked{background:#52634a;border-color:#52634a}.crossclues{text-align:left;max-width:520px;margin:12px auto;line-height:1.7}.memorygrid{display:grid;grid-template-columns:repeat(3,minmax(70px,110px));gap:10px;justify-content:center;margin:18px auto}.memorycard{height:86px;font-size:34px;background:#e8edcf;border:2px solid #71865b;border-radius:13px;cursor:pointer}.memorycard.open{background:#fff9e9}.memorycard.matched{background:#d9edc9;opacity:.7}
+
+/* Новый полноэкранный режим визуальной новеллы */
+.novel-stage{height:clamp(290px,54vw,470px);position:relative;overflow:hidden;border-bottom:5px solid #f7f0d9;background:linear-gradient(#9ed2e7 0 48%,#d8e5a4 49% 58%,#719b55 59%);isolation:isolate}
+.novel-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 18%,#fff1ae 0 34px,transparent 36px),linear-gradient(155deg,transparent 0 56%,#557c43 57% 100%);z-index:-1}
+.novel-stage:after{content:"";position:absolute;left:-5%;right:-5%;bottom:0;height:32%;background:repeating-linear-gradient(90deg,#6e984f 0 7px,#7eaa5a 8px 19px);clip-path:polygon(0 45%,12% 20%,25% 42%,38% 8%,52% 35%,67% 10%,80% 39%,100% 12%,100% 100%,0 100%);z-index:-1}
+.stage-label{position:absolute;left:14px;top:13px;background:#fff9e9dc;border:1px solid #fff;border-radius:20px;padding:7px 13px;font-size:14px;box-shadow:0 2px 8px #30452b30}
+.stage-house{position:absolute;right:7%;bottom:17%;font-size:clamp(75px,15vw,135px);filter:drop-shadow(0 5px 3px #30452b55)}
+.stage-tree{position:absolute;left:5%;bottom:13%;font-size:clamp(65px,13vw,115px);filter:drop-shadow(0 5px 3px #30452b55)}
+.sprite-row{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(5px,3vw,28px);padding:0 12px}
+.sprite{width:min(27%,155px);height:clamp(165px,31vw,270px);position:relative;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 4px 5px #263b2544);animation:spriteIn .35s ease-out both}
+.sprite .head{position:absolute;top:8%;width:42%;aspect-ratio:1;border-radius:48% 48% 44% 44%;background:var(--skin,#f0c9a7);border:3px solid #6d513e}
+.sprite .hair{position:absolute;top:4%;width:49%;height:24%;border-radius:50% 50% 30% 30%;background:var(--hair,#604536);z-index:1}
+.sprite .body{position:absolute;bottom:0;width:82%;height:68%;border-radius:48% 48% 8px 8px;background:var(--shirt,#719b83);border:3px solid #fff4d9}
+.sprite .nameplate{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff9e9eF;border:1px solid #fff;padding:5px 10px;border-radius:12px;font-size:13px;font-weight:bold}
+@keyframes spriteIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.novel-dialog{position:relative;margin:-34px 12px 14px;z-index:2;background:#fffdf4f5;border:3px solid #8b9b6b;border-radius:18px;padding:16px 18px;box-shadow:0 7px 22px #293b2540;min-height:145px}
+.novel-dialog .speaker{display:inline-block;background:#718d59;color:white;padding:5px 13px;border-radius:10px;margin:-30px 0 9px;font-size:18px;box-shadow:0 2px 5px #263b2540}
+.novel-dialog .line{font-size:clamp(16px,2.5vw,19px);line-height:1.55}
+.novel-actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 12px 16px}
+.novel-actions .btn{flex:1 1 190px}
+@media(max-width:520px){.novel-stage{height:330px}.sprite{height:205px}.novel-dialog{margin-left:7px;margin-right:7px;padding:14px}.stage-house{right:1%}.stage-tree{left:0}}
 </style>
 </head>
 <body><div class="wrap"><main class="screen" id="app">
@@ -52,7 +73,6 @@ const tasks={
 "рыбалка":{title:"У пруда",intro:"Шакир предлагает небольшую викторину о природе.",qs:[["Чем рыбы дышат под водой?","Жабрами","🐟"],["Лягушка — это…","Земноводное","🐸"],["Для чего нужна удочка?","Для рыбалки","🎣"]],opts:[["Жабрами","Лёгкими птиц","Листьями"],["Земноводное","Насекомое","Растение"],["Для рыбалки","Для полива","Для рисования"]],correct:[0,0,0]},
 "стройка":{title:"Дачное дело",intro:"Серёжа просит выбрать разумный порядок работы.",qs:[["С чего начать?","Измерить","📏"],["Что сделать после работы?","Проверить","🔎"],["Что сделать в конце?","Убрать инструменты","🧹"]],opts:[["Измерить","Покрасить наугад","Уйти"],["Проверить","Забыть","Спрятать"],["Убрать инструменты","Разбросать","Оставить под дождём"]],correct:[0,0,0]},
 "ремонт":{title:"Порядок на чердаке",intro:"Игорь ищет нужные вещи для простого ремонта и уборки.",qs:[["Чем закручивают шуруп?","Отвёрткой","🪛"],["Чем осветить тёмный угол?","Фонариком","🔦"],["Чем подмести пол?","Щёткой","🧹"]],opts:[["Отвёрткой","Ложкой","Карандашом"],["Фонариком","Подушкой","Тарелкой"],["Щёткой","Книгой","Шапкой"]],correct:[0,0,0]},
-"кроссворд":{title:"Кроссворд Ильи",intro:"Помоги Илье подобрать слова.",qs:[["Домашнее животное, которое лает","Собака","🐕"],["Вода, падающая с неба","Дождь","🌧️"],["Зелёное место с деревьями","Сад","🌳"]],opts:[["Собака","Кошка","Рыба"],["Дождь","Снегирь","Ветер"],["Сад","Море","Гараж"]],correct:[0,0,0]},
 "прогулка":{title:"Прогулка по саду",intro:"Саша предлагает присмотреться к природе.",qs:[["На чём растут яблоки?","На дереве","🍎"],["Кто жужжит у цветов?","Пчела","🐝"],["Что даёт тень в жаркий день?","Дерево","🌳"]],opts:[["На дереве","Под землёй","На облаке"],["Пчела","Рыба","Котёнок"],["Дерево","Лужа","Камешек"]],correct:[0,0,0]}
 };
 let state={started:false,place:"Двор",day:1,done:[],score:0,storyStep:0};
@@ -63,15 +83,16 @@ function top(){return '<div class="top"><span class="tag">☀️ День '+stat
 function startGame(){state={started:true,place:"Двор",day:1,done:[],score:0,storyStep:0};intro();}
 function continueGame(){safeLoad();if(!state.started){startGame();return;}if(state.storyStep===undefined)state.storyStep=0;map();}
 function intro(){app.innerHTML=top()+'<section class="scene"><div class="big">🚙☀️🏡</div><h2>Глава 1. Приезд</h2></section><section class="panel"><div class="dialog"><div class="speaker">Рассказчик</div>Машина сворачивает на знакомую дорожку и останавливается у калитки. За забором шумят деревья, где-то звенит посуда, а со двора доносится оживлённый разговор. Ты приехал(а) на дачу — и тебя уже заметили.</div><button class="btn primary novel-next" onclick="firstInvitation()">Выйти из машины →</button></section>';}
+function novelScene(title,place,speaker,line,buttons,cast){
+ const palette={"Лена":["#f0c7a7","#70442f","#d66e57"],"Илья":["#e8c19f","#47352d","#6389a7"],"Игорь":["#d9aa87","#49372f","#587b9b"],"Саша":["#e7b995","#5a4435","#6b8d65"],"Шакир":["#d3a27e","#342d2a","#9a805c"],"Бабушка Нина":["#e9c8aa","#8b8173","#967e9b"],"Таня":["#f0c5a5","#694b35","#779a5c"],"Серёжа":["#d9b08c","#77705f","#6e8290"]};
+ const peopleToShow=cast||[speaker];const chars=peopleToShow.map(n=>{const p=palette[n]||["#e8c3a0","#554238","#78916a"];return '<div class="sprite" style="--skin:'+p[0]+';--hair:'+p[1]+';--shirt:'+p[2]+'"><div class="body"></div><div class="head"></div><div class="hair"></div><div class="nameplate">'+n+'</div></div>';}).join("");
+ app.innerHTML=top()+'<section class="novel-stage"><div class="stage-label">☀️ '+place+' · День '+state.day+'</div><div class="stage-tree">🌳</div><div class="stage-house">🏡</div><div class="sprite-row">'+chars+'</div></section><section class="novel-dialog"><div class="speaker">'+speaker+'</div><div class="line">'+line+'</div></section><div class="novel-actions">'+buttons+'</div><div class="footer">Дачные истории · Глава первая</div>';
+}
 function map(){
- safeSave();
- const ev=storyEvents[state.storyStep]||null;
- if(!ev){
-  app.innerHTML=top()+'<section class="scene"><div class="big">🏡🌿☀️</div><h2>Тихий вечер на даче</h2></section><section class="panel"><div class="dialog"><div class="speaker">Рассказчик</div>Разговоры постепенно стихают. На веранде звенят чашки, в саду шелестят листья. День продолжается, и каждый занят своим делом.</div><button class="btn primary novel-next" onclick="talkTo(\'Бабушка Нина\')">Заглянуть к Нине →</button></section>';
-  return;
- }
- const sceneNames={"Лена":"🍎","Илья":"🎴","Игорь":"🪛","Шакир":"🌿","Бабушка Нина":"🍵","Таня":"🌱","Серёжа":"🧰","Саша":"📦"};
- app.innerHTML=top()+'<section class="scene"><div class="big">'+(sceneNames[ev.person]||"🌿")+'</div><h2>'+ev.title+'</h2></section><section class="panel"><div class="dialog"><div class="speaker">Рассказчик</div>Ты слышишь знакомый голос. На даче никто не стоит в списке ожидания — жизнь идёт своим чередом, и кто-то сам обращается к тебе.</div><div class="dialog"><div class="speaker">'+ev.person+'</div>'+ev.dialog+'</div><div class="choices"><button class="btn primary choice" onclick="showInvitation()">Ответить и подойти →</button><button class="btn choice" onclick="chatToNext()">Спросить, как дела</button></div></section><div class="footer">Дачные истории · День '+state.day+'</div>';
+ safeSave();const ev=storyEvents[state.storyStep]||null;
+ if(!ev){novelScene("Вечер на даче","Веранда","Рассказчик","Солнце медленно опускается за деревья. Из кухни доносится звон чашек, а на веранде уже собираются домашние. День ещё не закончился.",'<button class="btn primary" onclick="talkTo(\'Бабушка Нина\')">Заглянуть к Нине →</button>',["Бабушка Нина"]);return;}
+ const cast=ev.person==="Игорь"?["Игорь","Саша"]:ev.person==="Бабушка Нина"?["Бабушка Нина","Лена"]:[ev.person];
+ novelScene(ev.title,ev.place,ev.person,ev.dialog,'<button class="btn primary" onclick="showInvitation()">Подойти и ответить →</button><button class="btn" onclick="chatToNext()">Спросить, как дела</button>',cast);
 }
 
 const storyEvents=[
