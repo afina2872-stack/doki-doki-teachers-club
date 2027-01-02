@@ -484,6 +484,26 @@ linear-gradient(180deg,#f1e5d7 0 15%,#d8c0aa 15.5% 17%,#e8d7c5 17.5% 70%,#b38e76
 #story .sprite .portrait-misha{background-position:100% 0!important}
 #story .sprite{width:min(24%,210px)!important;height:100%!important;max-height:none!important;overflow:visible!important}
 
+
+/* Character cut-outs: remove the rectangular sheet backdrop in every dialogue scene. */
+#story .sprite .portraitPhoto{
+  width:100%!important;height:100%!important;
+  background-repeat:no-repeat!important;background-size:auto 100%!important;
+  filter:drop-shadow(3px 7px 5px #402a3a66)!important;
+}
+#story .sprite .portrait-regina{
+  clip-path:polygon(34% 0,48% 1%,59% 5%,69% 13%,75% 24%,78% 38%,74% 48%,80% 57%,89% 68%,96% 83%,100% 100%,0 100%,5% 84%,13% 72%,22% 61%,25% 48%,22% 36%,24% 21%);
+}
+#story .sprite .portrait-sveta{
+  clip-path:polygon(31% 0,49% 1%,62% 6%,72% 16%,77% 29%,75% 42%,80% 54%,90% 66%,97% 82%,100% 100%,0 100%,4% 82%,12% 68%,22% 56%,25% 43%,22% 30%,24% 16%);
+}
+#story .sprite .portrait-natasha{
+  clip-path:polygon(30% 0,50% 1%,64% 7%,74% 18%,79% 32%,76% 45%,81% 57%,91% 69%,97% 84%,100% 100%,0 100%,3% 84%,11% 70%,21% 58%,24% 44%,21% 30%,23% 16%);
+}
+#story .sprite .portrait-misha{
+  clip-path:polygon(32% 0,51% 1%,65% 7%,74% 17%,79% 31%,76% 44%,82% 57%,91% 70%,97% 85%,100% 100%,0 100%,3% 85%,10% 71%,20% 59%,24% 45%,21% 30%,23% 16%);
+}
+
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
 <section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div></section>
