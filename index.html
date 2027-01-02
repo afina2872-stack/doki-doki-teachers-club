@@ -586,9 +586,51 @@ html,body{width:100%;height:100%;overflow:hidden}
   #story .dialogText{font-size:clamp(11px,1.5vw,14px)!important;line-height:1.3!important;min-height:32px!important}
   #story .sprite{max-width:23%!important}
 }
+
+/* Revised menu balance and dialogue overlap */
+#menu{position:relative!important;overflow:hidden!important}
+#menu .menuButtons{
+  position:absolute!important;left:3%!important;right:auto!important;
+  top:31%!important;width:22%!important;height:48%!important;
+  z-index:8!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;gap:clamp(5px,1.2vh,12px)!important;
+}
+#menu .menuButtons button{
+  width:100%!important;min-height:clamp(34px,5.2vh,52px)!important;
+  flex:0 0 auto!important;border-radius:14px!important;
+}
+#menu .menuLogo{
+  left:3%!important;top:4%!important;width:24%!important;
+  max-width:24%!important;text-align:left!important;
+}
+#menu .menuPeople{
+  left:27%!important;right:1%!important;top:17%!important;
+  bottom:0!important;width:auto!important;height:auto!important;
+  overflow:visible!important;z-index:2!important;
+}
+#menuMusicToggle{
+  position:absolute!important;left:3%!important;right:auto!important;
+  bottom:3%!important;top:auto!important;z-index:10!important;
+  min-height:34px!important;padding:8px 13px!important;
+  border-radius:18px!important;background:#fff4fa!important;
+  color:#713b59!important;border:2px solid #fff!important;
+  font-weight:800!important;
+}
+#story .stage{position:relative!important;overflow:visible!important;z-index:1!important}
+#story .sprites{position:absolute!important;inset:0 0 -1px!important;z-index:2!important;overflow:visible!important}
+#story .sprite{
+  height:108%!important;max-height:none!important;
+  align-self:flex-end!important;transform:translateY(0)!important;
+}
+#story .dialog{
+  position:relative!important;z-index:7!important;
+  margin-top:-9vh!important;min-height:104px!important;
+  background:rgba(255,246,251,.97)!important;
+}
+#story .topbar{position:relative!important;z-index:9!important}
 </style></head><body><div class="app"><main class="frame">
 <section id="intro" class="screen active"><div class="mark">DOKI DOKI<br>TEACHERS CLUB</div><small>A NEW SCHOOL YEAR BEGINS</small></section>
-<section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div><button id="menuMusicToggle" onclick="toggleMusic()">♫ МУЗЫКА: ВКЛ</button></section>
+<section id="menu" class="screen"><div class="menuSchool"></div><div class="menuLogo">Doki Doki<br>Teachers Club<span>— OUR LITTLE SCHOOL —</span></div><div class="menuPeople" id="menuPeople"></div><div class="menuButtons"><button onclick="newGame()">Новая игра</button><button onclick="loadGame()">Загрузить</button><button onclick="saveGame()">Сохранить</button><button onclick="settings()">Настройки</button><button onclick="exitGame()">Выход</button></div><button id="menuMusicToggle" onclick="musicOn=true;startMusic();updateMusicLabels()">♫ НАЖМИТЕ ДЛЯ МУЗЫКИ</button></section>
 <section id="story" class="screen"><div class="topbar"><span id="dayLabel">ДЕНЬ 1</span><span>DOKI DOKI TEACHERS CLUB</span><button id="musicToggle" style="padding:3px 9px;font-size:11px" onclick="toggleMusic()">♫ ВКЛ</button><button style="padding:3px 9px;font-size:11px" onclick="pauseMenu()">МЕНЮ</button></div><div class="stage school" id="stage"><div id="cgArt" class="cgArt"></div><div class="window"></div><div class="roomLine"></div><div class="sprites" id="sprites"></div></div><div class="dialog"><div class="speaker" id="speaker">Рассказчик</div><div class="dialogText" id="dialogText"></div><div class="dialogActions" id="actions"></div><div class="choiceList" id="choices"></div></div></section>
 <div id="overlay"><div class="panel" id="panel"></div></div><div id="toast"></div>
 </main></div>
